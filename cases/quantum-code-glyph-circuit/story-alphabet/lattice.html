@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Story Alphabet · Quantum Code</title><style>
+:root{color-scheme:dark;--bg:#111519;--panel:#1b2229;--gold:#e4bf7c;--muted:#a9b6bf}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf2f4;font:16px system-ui,sans-serif}main{max-width:980px;margin:auto;padding:20px}h1{font-size:clamp(28px,5vw,44px);margin:6px 0}h2{font-size:19px}p{line-height:1.5}small,.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid #36434d;border-radius:14px;padding:16px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}.keys{display:flex;flex-wrap:wrap;gap:5px}button,select,input,textarea{font:inherit;color:inherit;background:#242e36;border:1px solid #52616d;border-radius:8px;padding:9px}button{cursor:pointer}button:hover,button:focus-visible{border-color:var(--gold)}button.active{background:var(--gold);color:#1b1c20}.keys button{min-width:36px;min-height:40px}textarea{width:100%;min-height:140px;font:14px monospace;line-height:1.6}input[type=range]{width:100%}svg{width:100%;height:260px;background:#10171d;border-radius:10px}#events{max-height:270px;overflow:auto;padding-left:24px}#events li{margin:9px 0}#events li.active{color:var(--gold)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#word{flex:1;min-width:110px}#wordview{display:flex;flex-wrap:wrap;gap:4px}#wordview svg{width:65px;height:90px}.error{color:#ffadab}code{color:var(--gold)}a{color:#cbd8fa}button:disabled{opacity:.5}
+</style></head><body><main><small>QUANTUM CODE / POINTFIELD 005 / v0.5</small><h1>Story Alphabet</h1><p>Light is the metaphor. The stroke is the receipt. Every glyph is a sequence of actions.</p><div class="panel"><div class="keys" id="keys"></div><p class="muted">Choose a glyph or compare Y branching, Y gathering and an unjoined X crossing.</p><div class="row"><button id="gather">Y gathering</button><button id="cross">X separate</button><button id="spiral">Spiral</button></div></div><div class="grid"><section class="panel"><h2 id="title">Y</h2><svg id="view" viewBox="-12 -12 124 124" role="img" aria-label="Executed stroke geometry"></svg><div class="row"><button id="prev">Previous</button><button id="play">Play</button><button id="next">Next</button><span id="count"></span></div><input id="step" type="range" min="0" value="0" aria-label="Construction step"><p id="story" aria-live="polite"></p><small id="metrics"></small></section><section class="panel"><h2>Construction program</h2><textarea id="code" aria-label="Editable stroke program"></textarea><div class="row"><button id="run">Run program</button><button id="save">Export receipt</button></div><p id="error" role="alert" class="error"></p><small>M x y: appear/resume; NEW x y: independent point; L x y: line; Q cx cy x y: curve; C c1x c1y c2x c2y x y: curve; HELIX radius pitch turns: phase plus axial advance. Separate commands with semicolons or newlines. Exact shared endpoints join; interior crossings do not automatically join.</small><ol id="events"></ol></section></div><section class="panel"><h2>Word composer</h2><div class="row"><input id="word" value="LIGHT" maxlength="40" aria-label="Word or number"><button id="compose">Compose</button><button id="wordsave">Export word</button></div><div id="wordview"></div><p id="wordstory"></p><small>Ordered composition of independent glyph episodes. No semantic claim about conventional words.</small></section><section class="panel" id="circuit-panel"><small>POINTFIELD 002 · RELATIONAL COMPOSITION</small><h2>Word as circuit</h2><p>One symbolic packet travels across connected glyphs. Split, gather, contain and advance. Every stage inherits the previous state.</p><textarea id="cprogram" aria-label="Circuit program">L Y:SPLIT H Y:MERGE O:HOLD O:RELEASE S:ADVANCE U</textarea><div class="row"><button id="crun">Run circuit</button><button id="cgood">Load example</button><button id="cbad">Load refused route</button><button id="cexport">Export receipt</button></div><p class="muted">Space-separated commands. Bare letters route through their stroke graph. Y:SPLIT, Y:MERGE, O:HOLD, O:RELEASE, S:ADVANCE. Custom route: H@0&gt;5 (zero-based node IDs). Enter LIGHT directly or as L I G H T.</p><p id="cstatus" role="status"></p><div id="cstages" class="keys"></div><svg id="cview" viewBox="-12 -12 124 124" role="img" aria-label="Active glyph and traversed edges"></svg><div class="row"><button id="cprev">Previous</button><button id="cnext">Next</button><strong id="cstep"></strong></div><p id="cevent"></p><p id="cstate"></p><small id="cports"></small><p id="ctests"></p><button id="ctest">Run circuit self-tests</button><p class="muted">Symbolic shares are conserved exactly. Glyph-to-glyph links are virtual typed state transfers. O's containment/release policy is explicit; no physical light or ancient-language meaning is claimed.</p></section><section class="panel" id="learning-panel"><small>POINTFIELD 003 · LEARNING ALPHABET</small><h2>Different journeys, lawful reunion</h2><p>Y splits one whole. Each branch executes independently. Their reunion detects a difference. An explicit target authorizes correction; without it, a mismatch is preserved.</p><div class="grid"><label>Left branch<textarea id="lleft" style="min-height:70px">L S:ADVANCE</textarea></label><label>Right branch<textarea id="lright" style="min-height:70px">U H</textarea></label></div><div class="row"><label><input type="checkbox" id="ltarget" checked> Explicit target</label><label>Turns <input id="lturns" type="number" value="1" min="-80" max="80" style="width:84px"></label><label>Axial <input id="laxial" type="number" value="80" min="-6400" max="6400" style="width:100px"></label><label>Budget <input id="lbudget" type="number" value="4" min="0" max="40" style="width:84px"></label><label><input id="lreverse" type="checkbox"> Permit reverse</label></div><div class="row"><button id="lrun">Execute reunion</button><button id="lambiguous">No target example</button><button id="lrepair">Repair example</button><button id="lexport">Export full receipt</button></div><p id="lstatus" role="status"></p><svg id="lview" viewBox="0 0 320 210" role="img" aria-label="Independent paths and reunion"></svg><div id="lresults"></div><p id="ltests"></p><button id="ltest">Run learning self-tests</button><p class="muted">Repairs are real S traversals in the symbolic engine, not overwritten coordinates. A verified repair pattern is exported with its preconditions; no silent rule promotion or autonomous modification of the code.</p></section><section class="panel" id="witness-panel"><small>POINTFIELD 004 · THREE WITNESSES</small><h2>Truth by redundant constraint</h2><p>Three paths report the same intended logical coordinate. No target is supplied. Under an explicit at-most-one-fault contract, two matching witnesses identify a recoverable value. Agreement alone does not establish truth.</p><div class="grid"><label>Witness A<textarea id="wa" style="min-height:70px">L S</textarea></label><label>Witness B<textarea id="wb" style="min-height:70px">U S</textarea></label><label>Witness C<textarea id="wc" style="min-height:70px">H</textarea></label></div><div class="row"><label><input type="checkbox" id="wfault" checked> Assume at most one faulty witness</label><label><input type="checkbox" id="wreverse"> Permit reverse correction</label><label>Budget <input id="wbudget" type="number" min="0" max="40" value="4" style="width:84px"></label></div><div class="row"><button id="wrun">Execute witnesses</button><button id="wexample">Single fault</button><button id="wambiguous">Three different</button><button id="werasure">One erasure</button><button id="wcounter">Two-fault counterexample</button><button id="wexport">Export receipt</button></div><p id="wcontext" class="muted"></p><p id="wstatus" role="status"></p><svg id="wview" viewBox="0 0 320 220" role="img" aria-label="Three witness observations and decoded consensus"></svg><div id="wresults"></div><p id="wtests"></p><button id="wtest">Run witness tests</button><p class="muted">These paths redundantly encode one logical coordinate; they are not three copies of physical energy. The model cannot detect two agreeing faults or unanimous common-mode errors.</p></section><section class="panel" id="y-panel"><small>POINTFIELD 005 · Y AT THE CENTER</small><h2>The relational lattice</h2><p>Two reversible three-port Y junctions share carriers: a + b = c, b + c = d, modulo 29. The variable carriers are not repeated votes. Each has a distinct role in the whole.</p><div class="row"><label>Seed a <input id="ya" type="number" min="0" max="28" value="3" style="width:65px"></label><label>Seed b <input id="yb" type="number" min="0" max="28" value="5" style="width:65px"></label><button id="yencode">Grow two Ys</button></div><p>Received coordinates:</p><div class="row"><label>a <input id="yr0" type="number" min="0" max="28" value="3" style="width:65px"></label><label>b <input id="yr1" type="number" min="0" max="28" value="5" style="width:65px"></label><label>c <input id="yr2" type="number" min="0" max="28" value="9" style="width:65px"></label><label>d <input id="yr3" type="number" min="0" max="28" value="13" style="width:65px"></label></div><div class="row"><label><input id="yauth" type="checkbox" checked> At most one altered coordinate</label><button id="ydecode">Check and correct</button><button id="yfault">Inject single error</button><button id="yhostile">Two-fault counterexample</button><button id="yexport">Export receipt</button></div><p id="ycontext" class="muted"></p><p id="ystatus" role="status"></p><svg id="yview" viewBox="0 0 320 230" role="img" aria-label="Two Y junctions and their shared carriers"></svg><p id="yreceipt"></p><h3>Recursive Y growth</h3><label>Generations <input id="yn" type="number" min="0" max="80" value="12" style="width:70px"></label> <button id="ygrow">Grow</button><p id="ysequence" style="overflow-wrap:anywhere"></p><h3>Original Abracadabra specimen</h3><p id="yabra" style="overflow-wrap:anywhere"></p><p class="muted">The original spelling is retained separately. Y is the new operation, not a replacement character. The field is GF(29), chosen for this prototype; no ancient or runic mapping is asserted.</p><p id="ytests"></p><button id="ytest">Run exhaustive checks</button></section><section class="panel"><h2>Research boundary</h2><p>This is a constructed notation, not a translation of Hebrew, kanji, or ancient sacred text. Coordinates and path controls are authored. Phase history is retained even when a projection looks like a return. A same-looking glyph need not have the same execution history.</p><p id="tests"></p><button id="test">Run self-tests</button><p><a href="https://github.com/the-static-collective/national-treasure/blob/main/cases/quantum-code-glyph-circuit/PRIMAL-OVERLAP.md">Primal Overlap source</a> · <a href="https://github.com/the-static-collective/national-treasure/blob/main/cases/quantum-code-glyph-circuit/STORYSHIP.md">Storyship bridge</a></p></section></main><script>
+const recipes={"0":"M 50 10; C 95 10 95 90 50 90; C 5 90 5 10 50 10","1":"M 50 10; L 50 90","2":"M 17 28; C 17 -2 105 3 78 42; L 17 90; L 85 90","3":"M 18 13; C 105 -5 105 50 50 50; C 110 50 105 103 18 87","4":"M 68 10; L 12 60; L 68 60; L 94 60; M 68 10; L 68 60; L 68 90","5":"M 85 10; L 20 10; L 20 47; C 108 20 110 111 18 85","6":"M 81 13; C 6 0 10 71 26 83; C 78 119 115 47 51 46; C 30 45 17 65 26 83","7":"M 10 10; L 87 10; L 36 90","8":"M 50 50; C -5 13 20 -8 50 10; C 80 -8 105 13 50 50; C -12 83 20 108 50 90; C 80 108 112 83 50 50","9":"M 74 17; C 22 -19 -15 53 49 54; C 70 55 83 35 74 17; C 90 29 94 100 19 87",".":"M 50 50","A":"M 12 90; L 31 50; L 50 10; L 69 50; L 88 90; M 31 50; L 69 50","B":"M 20 90; L 20 50; L 20 10; C 105 10 105 50 20 50; C 110 50 110 90 20 90","C":"M 85 20; C 0 -5 0 105 85 80","D":"M 20 90; L 20 10; C 115 10 115 90 20 90","E":"M 80 10; L 20 10; L 20 50; L 20 90; L 80 90; M 20 50; L 68 50","F":"M 20 90; L 20 50; L 20 10; L 80 10; M 20 50; L 68 50","G":"M 86 20; C 0 -5 0 105 85 80; L 85 53; L 53 53","H":"M 20 10; L 20 50; L 20 90; M 80 10; L 80 50; L 80 90; M 20 50; L 80 50","I":"M 50 10; L 50 90","J":"M 75 10; L 75 66; Q 75 101 39 90; Q 22 86 20 65","K":"M 20 10; L 20 50; L 20 90; M 85 10; L 20 50; L 85 90","L":"M 20 10; L 20 90; L 80 90","M":"M 12 90; L 12 10; L 50 62; L 88 10; L 88 90","N":"M 20 90; L 20 10; L 80 90; L 80 10","O":"M 50 10; C 99 10 99 90 50 90; C 1 90 1 10 50 10","P":"M 20 90; L 20 50; L 20 10; C 110 10 110 50 20 50","Q":"M 50 10; C 99 10 99 90 50 90; C 1 90 1 10 50 10; M 50 90; L 86 99","R":"M 20 90; L 20 50; L 20 10; C 110 10 110 50 20 50; L 85 90","S":"M 50 10; HELIX 31 80 1","T":"M 12 10; L 50 10; L 88 10; M 50 10; L 50 90","U":"M 15 10; L 15 60; Q 15 90 50 90; Q 85 90 85 60; L 85 10","V":"M 12 10; L 50 90; L 88 10","W":"M 8 10; L 26 90; L 50 30; L 74 90; L 92 10","X":"M 15 10; L 50 50; L 85 90; M 85 10; L 50 50; L 15 90","Y":"M 50 90; L 50 50; L 15 10; M 50 50; L 85 10","Z":"M 12 10; L 88 10; L 12 90; L 88 90","Y gathering":"M 15 10; L 50 50; L 50 90; M 85 10; L 50 50","X separate":"M 15 10; L 85 90; NEW 85 10; L 15 90","Spiral":"M 50 10; HELIX 31 80 2"};
+const engine=function engine(program){
+ if(typeof program!=="string"||program.length>20000)throw Error("Expected a program up to 20,000 characters");
+ const nodes=[],edges=[],events=[];let cur=null,last=null;
+ const point=(x,y,fresh=false)=>{let i=fresh?-1:nodes.findIndex(p=>p.x===x&&p.y===y);if(i<0){i=nodes.length;nodes.push({id:i,x,y})}return i};
+ const degree=i=>edges.reduce((n,e)=>n+(e.from===i?1:0)+(e.to===i?1:0),0);
+ function connected(a,b){const seen=new Set([a]),q=[a];for(let j=0;j<q.length;j++)for(const e of edges){const k=e.from===q[j]?e.to:e.to===q[j]?e.from:-1;if(k>=0&&!seen.has(k)){seen.add(k);q.push(k)}}return seen.has(b)}
+ const arity={M:2,NEW:2,L:2,Q:4,C:6,HELIX:3};
+ const commands=program.split(/[;\n]/).map(s=>s.trim()).filter(Boolean);
+ if(!commands.length||commands.length>512)throw Error("Use 1–512 commands");
+ for(const command of commands){
+ const [op,...raw]=command.split(/\s+/);const v=raw.map(Number);if(!Object.prototype.hasOwnProperty.call(arity,op)||v.length!==arity[op]||v.some(n=>!Number.isFinite(n)||Math.abs(n)>1000))throw Error("Invalid command: "+command);
+ const before=cur;let kind,description,edge=null,extra={};
+ if(op==="M"||op==="NEW"){const old=nodes.length;cur=point(v[0],v[1],op==="NEW");kind=nodes.length===old?"RESUME":"APPEAR";description=kind==="RESUME"?"Return to an existing point.":"Establish a distinguishable point.";last=null}
+ else{
+ if(cur===null)throw Error("Begin with M or NEW");const p=nodes[cur];let x,y,d,advance=null;
+ if(op==="HELIX"){const [radius,pitch,turns]=v;if(radius<=0||pitch===0||!Number.isInteger(turns)||turns<1||turns>12)throw Error("HELIX radius pitch turns (1–12)");x=p.x;y=p.y+pitch*turns;const points=Array.from({length:turns*64+1},(_,i)=>{const t=i/64,a=t*2*Math.PI;return [p.x-radius*Math.sin(a),p.y+pitch*t,radius*Math.cos(a)]});d="M "+points.map((q,i)=>`${i?"L ":""}${q[0]} ${q[1]}`).join(" ");advance={turns,pitch,axial:pitch*turns,points};extra.phase=advance; }
+ else{x=v[v.length-2];y=v[v.length-1];d=`M ${p.x} ${p.y} ${op} ${v.join(" ")}`}
+ const old=nodes.length,target=point(x,y),existing=nodes.length===old,closes=existing&&connected(cur,target),deg=degree(cur);
+ if(op==="L"&&target===cur)throw Error("Zero-length line");
+ const kinds=[];if(deg>=2)kinds.push("BRANCH");if(op==="HELIX")kinds.push("RECUR");else if(op==="Q"||op==="C")kinds.push("BEND");else if(last){const a=last,b=[x-p.x,y-p.y];if(a[0]*b[1]-a[1]*b[0]!==0||a[0]*b[0]+a[1]*b[1]<0)kinds.push("TURN");else kinds.push("PROCEED")}else kinds.push("PROCEED");
+ if(existing)kinds.push(closes?"CLOSE":"MEET");
+ const phrases={BRANCH:"Differentiate a path at an existing junction.",RECUR:"Return in phase while the axial coordinate advances.",BEND:"Change direction continuously.",TURN:"Change the direction of travel.",PROCEED:"Extend a path.",CLOSE:"Reconnect within the same component to create a cycle.",MEET:"Join previously separate components."};kind=kinds.join(" + ");description=kinds.map(k=>phrases[k]).join(" ");
+ edge={id:edges.length,from:cur,to:target,path:d,op,parameters:v};edges.push(edge);last=op==="L"?[x-p.x,y-p.y]:null;cur=target;
+ }
+ events.push({id:events.length,command,kind,description,from:before,to:cur,edge,point:{...nodes[cur]},predecessor:events.length?events.length-1:null,...extra});
+ }
+ const components=[];for(const n of nodes)if(!components.some(c=>connected(c,n.id)))components.push(n.id);
+ return {schema:"story-alphabet/0.1",program,events,nodes,edges,metrics:{vertices:nodes.length,edges:edges.length,components:components.length,cycles:edges.length-nodes.length+components.length,junctions:nodes.filter(n=>degree(n.id)>=3).length},scope:"Authored stroke semantics; endpoint connectivity only; not historical linguistics or physical optics."};
+};
+const tests=function tests(recipes,engine){
+ const glyphs="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("");const results=[];
+ const check=(name,fn)=>{try{if(!fn())throw Error("assertion failed");results.push({name,pass:true})}catch(e){results.push({name,pass:false,error:e.message})}};
+ for(const c of glyphs)check("glyph "+c,()=>{const a=engine(recipes[c]);return a.edges.length>0&&a.metrics.components===1&&JSON.stringify(a)===JSON.stringify(engine(recipes[c]))});
+ check("Y has branch",()=>engine(recipes.Y).metrics.junctions===1&&engine(recipes.Y).events.some(e=>e.kind.includes("BRANCH")));
+ check("Y histories differ",()=>JSON.stringify(engine(recipes.Y).events)!==JSON.stringify(engine(recipes["Y gathering"]).events));
+ check("X crossing and separate projection differ",()=>engine(recipes.X).metrics.components===1&&engine(recipes["X separate"]).metrics.components===2);
+ check("O single cycle",()=>engine(recipes.O).metrics.cycles===1);
+ check("B and 8 double cycle",()=>engine(recipes.B).metrics.cycles===2&&engine(recipes["8"]).metrics.cycles===2);
+ check("S has hidden phase and axial displacement",()=>{let p=engine(recipes.S).events[1].phase;return p.turns===1&&p.axial===80&&p.points.length===65});
+ check("point is zero edges",()=>engine(recipes["."]).metrics.edges===0);
+ check("invalid command rejected",()=>{try{engine("L 10 10");return false}catch{return true}});
+ check("invalid coordinate rejected",()=>{try{engine("M NaN 10");return false}catch{return true}});
+ return {passed:results.filter(r=>r.pass).length,total:results.length,results};
+};
+const $=id=>document.getElementById(id);const ns="http://www.w3.org/2000/svg";let receipt,step=0,timer=null,wordReceipt=null;
+function el(tag,attrs){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n}
+function draw(svg,r,n){svg.replaceChildren();const events=r.events.slice(0,n);for(const e of events){if(e.edge)svg.append(el("path",{d:e.edge.path,stroke:"#e4bf7c","stroke-width":2.8,fill:"none","stroke-linecap":"round","stroke-linejoin":"round"}));else svg.append(el("circle",{cx:e.point.x,cy:e.point.y,r:2.4,fill:"#e4bf7c"}))}if(events.length){const p=events.at(-1).point;svg.append(el("circle",{cx:p.x,cy:p.y,r:3.8,fill:"#f9efdc"}))}}
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$("play").textContent="Play"}
+function show(n){step=Math.max(0,Math.min(receipt.events.length,n));$("step").value=step;$("count").textContent=step+" / "+receipt.events.length;draw($("view"),receipt,step);$("story").textContent=step?receipt.events[step-1].kind+" — "+receipt.events[step-1].description:"Awaiting first event.";for(const [i,li] of [...$("events").children].entries())li.classList.toggle("active",i===step-1);$("prev").disabled=step===0;$("next").disabled=step===receipt.events.length}
+function run(name){stop();try{receipt=engine($("code").value);$("title").textContent=name;$("error").textContent="";$("step").max=receipt.events.length;$("events").replaceChildren(...receipt.events.map(e=>{let li=document.createElement("li");li.textContent=e.command+" → "+e.kind;return li}));const m=receipt.metrics;$("metrics").textContent=m.vertices+" points · "+m.edges+" edges · "+m.components+" components · "+m.cycles+" cycles · "+m.junctions+" junctions";show(0);$("save").disabled=false}catch(e){receipt=null;$("error").textContent=e.message;$("view").replaceChildren();$("events").replaceChildren();$("metrics").textContent="";$("story").textContent="Invalid program.";["play","prev","next","save"].forEach(id=>$(id).disabled=true);return}$("play").disabled=false}
+function load(c){$("code").value=recipes[c].replaceAll("; ",";\n");run(c);for(const b of $("keys").children)b.classList.toggle("active",b.textContent===c)}
+function save(name,obj){if(!obj)return;const a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+for(const c of ".ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"){const b=document.createElement("button");b.textContent=c;b.onclick=()=>load(c);$("keys").append(b)}
+$("gather").onclick=()=>load("Y gathering");$("cross").onclick=()=>load("X separate");$("spiral").onclick=()=>load("Spiral");$("run").onclick=()=>run("Custom");$("prev").onclick=()=>{stop();show(step-1)};$("next").onclick=()=>{stop();show(step+1)};$("step").oninput=e=>{stop();if(receipt)show(Number(e.target.value))};$("play").onclick=()=>{if(!receipt)return;if(timer!==null){stop();return}if(step===receipt.events.length)show(0);$("play").textContent="Pause";timer=setInterval(()=>{show(step+1);if(step===receipt.events.length)stop()},650)};$("save").onclick=()=>save("story-alphabet-receipt.json",receipt);
+function compose(){const value=$("word").value.toUpperCase(),items=[];$("wordview").replaceChildren();for(const c of value){if(c===" ")continue;if(!Object.hasOwn(recipes,c)){wordReceipt=null;$("wordstory").textContent="Unsupported character: "+c;$("wordsave").disabled=true;return}const r=engine(recipes[c]);items.push({glyph:c,receipt:r});const svg=el("svg",{viewBox:"-12 -12 124 124",role:"img","aria-label":c});draw(svg,r,r.events.length);$("wordview").append(svg)}wordReceipt={schema:"story-alphabet/word/0.1",input:value,episodes:items};$("wordsave").disabled=false;$("wordstory").textContent=items.map(i=>i.glyph+": "+i.receipt.events.map(e=>e.kind).join(" → ")).join(" | ")}
+$("compose").onclick=compose;$("wordsave").onclick=()=>save("story-word-receipt.json",wordReceipt);
+function selftest(){const r=tests(recipes,engine);$("tests").textContent=r.passed+" / "+r.total+" tests passed"+(r.passed===r.total?"":": "+r.results.filter(x=>!x.pass).map(x=>x.name).join(", "))}
+$("test").onclick=selftest;load("Y");compose();selftest();
+
+const circuit=function circuit(program, recipes, engine, initial=null){
+ const schema="story-alphabet/circuit/0.2-seeded", clone=x=>JSON.parse(JSON.stringify(x));
+ const state=initial?clone(initial):{kind:"free",packets:[{id:"seed",units:2**40,turns:0,axial:0,parents:[]}]};
+ const total=state.packets.reduce((a,p)=>a+p.units,0);
+ let current=state, stages=[], error=null;
+ const sum=s=>s.packets.reduce((a,p)=>a+p.units,0);
+ const reject=(index,token,reason)=>({index,token,reason,priorState:clone(current)});
+ function path(g,a,b,excluded=-1){
+  if(a===b)return [];
+  const queue=[a],seen=new Map([[a,null]]);
+  for(let i=0;i<queue.length;i++){const v=queue[i];for(const e of g.edges){if(e.id===excluded)continue;const to=e.from===v?e.to:e.to===v?e.from:null;if(to===null||seen.has(to))continue;seen.set(to,{edge:e.id,from:v,to,direction:e.from===v?1:-1});queue.push(to);if(to===b){const out=[];for(let n=b;n!==a;){const step=seen.get(n);out.unshift(step);n=step.from}return out}}}
+  throw Error("No connected route between declared ports");
+ }
+ function round(g,a){for(const e of g.edges){if(e.from!==a&&e.to!==a)continue;const b=e.from===a?e.to:e.from;try{return [{edge:e.id,from:a,to:b,direction:e.from===a?1:-1},...path(g,b,a,e.id)]}catch{}}throw Error("No cycle at the selected port")}
+ function phase(g,steps){let turns=0,axial=0;for(const step of steps){const event=g.events.find(e=>e.edge?.id===step.edge);if(event?.phase){turns+=step.direction*event.phase.turns;axial+=step.direction*event.phase.axial}}return {turns,axial}}
+ function wire(g,entry,exit,packet,loop=false){const steps=loop?round(g,entry):path(g,entry,exit);return {packet,entry,exit,steps,phase:phase(g,steps)}}
+ function updated(p,w){return {...p,turns:p.turns+w.phase.turns,axial:p.axial+w.phase.axial}}
+ if(typeof program!=="string"||program.length>4000)error=reject(0,"","Expected a program under 4,000 characters");
+ let tokens=[];
+ if(!error){tokens=program.trim().toUpperCase().split(/\s+/).filter(Boolean).flatMap(t=>/^[A-Z0-9.]+$/.test(t)?[...t]:[t]);if(!tokens.length||tokens.length>40)error=reject(0,"","Use 1–40 space-separated glyph commands")}
+ for(let i=0;i<tokens.length&&!error;i++){
+  const token=tokens[i], before=clone(current);
+  try{
+   const match=/^([A-Z0-9.])(?::(ROUTE|SPLIT|MERGE|HOLD|RELEASE|ADVANCE))?(?:@(\d+)>(\d+))?$/.exec(token);
+   if(!match)throw Error("Use a glyph with an optional operation and @entry>exit for ROUTE");
+   const [,glyph,operation="ROUTE",a,b]=match;
+   if(!Object.prototype.hasOwnProperty.call(recipes,glyph))throw Error("Unknown glyph");
+   if(a!==undefined&&operation!=="ROUTE")throw Error("Custom ports apply only to ROUTE");
+   const g=engine(recipes[glyph]), entry=g.events[0].to, exit=g.events.at(-1).to, packets=before.packets, wires=[];
+   let next, event, adapter=null;
+   if(operation==="RELEASE"){
+    if(glyph!=="O"||before.kind!=="held")throw Error("O:RELEASE requires a contained packet");
+    next={kind:"free",packets};event="Release through an explicit boundary adapter.";adapter="external-release (not a hole inferred in O)";
+   }else{
+    if(before.kind!=="free")throw Error("Contained state cannot travel; use O:RELEASE");
+    switch(operation){
+    case "SPLIT":{
+     if(glyph!=="Y"||packets.length!==1)throw Error("Y:SPLIT requires exactly one free packet");
+     const p=packets[0];if(p.units%2)throw Error("Insufficient exact units for equal split");
+     const leaves=g.nodes.filter(n=>g.edges.filter(e=>e.from===n.id||e.to===n.id).length===1).map(n=>n.id).filter(n=>n!==entry);
+     if(leaves.length!==2)throw Error("Y must expose exactly two branch outputs");
+     const children=leaves.map((n,j)=>{const id=`${i}.${j}`,w=wire(g,entry,n,id);wires.push(w);return {...updated(p,w),id,units:p.units/2,parents:[p.id]}});
+     next={kind:"free",packets:children};event="One origin differentiates into two equal shares.";break;
+    }
+    case "MERGE":{
+     if(glyph!=="Y"||packets.length!==2)throw Error("Y:MERGE requires exactly two free packets");
+     const leaves=g.nodes.filter(n=>g.edges.filter(e=>e.from===n.id||e.to===n.id).length===1).map(n=>n.id).filter(n=>n!==entry);
+     if(leaves.length!==2)throw Error("Y must expose exactly two branch inputs");
+     const arrived=packets.map((p,j)=>{const w=wire(g,leaves[j],entry,p.id);wires.push(w);return updated(p,w)});
+     if(arrived[0].turns!==arrived[1].turns||arrived[0].axial!==arrived[1].axial)throw Error("Merge requires matching retained phase and axial coordinates");
+     next={kind:"free",packets:[{id:`${i}.merge`,units:sum(before),turns:arrived[0].turns,axial:arrived[0].axial,parents:arrived.map(p=>p.id)}]};event="Two paths gather into one while preserving their parent identities.";break;
+    }
+    case "HOLD":{
+     if(glyph!=="O"||packets.length!==1)throw Error("O:HOLD requires exactly one free packet");
+     const w=wire(g,entry,entry,packets[0].id,true);wires.push(w);
+     next={kind:"held",packets:[updated(packets[0],w)]};event="Traverse a closed loop and retain the packet.";break;
+    }
+    case "ADVANCE":
+    case "ROUTE":{
+     if(operation==="ADVANCE"&&glyph!=="S")throw Error("ADVANCE requires S");
+     const from=a===undefined?entry:Number(a),to=b===undefined?exit:Number(b);
+     if(!g.nodes[from]||!g.nodes[to])throw Error("Port index outside the glyph graph");
+     const loop=a===undefined&&from===to&&g.edges.length>0;
+     next={kind:"free",packets:packets.map(p=>{const w=wire(g,from,to,p.id,loop);wires.push(w);if(operation==="ADVANCE"&&w.phase.turns===0)throw Error("No advancing phase on this route");return updated(p,w)})};
+     event=operation==="ADVANCE"?"Return in phase while carrying axial advance.": "Transmit through the selected connected route.";break;
+    }
+    default:throw Error("Unsupported operation");
+    }
+   }
+   if(sum(next)!==total||next.packets.some(p=>!Number.isSafeInteger(p.units)||p.units<=0))throw Error("Conservation invariant failed");
+   const makePort=(packet,node,kind,virtual=false)=>({packet,node,kind,virtual});
+   let inputPorts,outputPorts;
+   if(operation==="SPLIT"){
+    inputPorts=[makePort(before.packets[0].id,entry,before.kind)];
+    outputPorts=wires.map(w=>makePort(w.packet,w.exit,next.kind));
+   }else if(operation==="MERGE"){
+    inputPorts=wires.map(w=>makePort(w.packet,w.entry,before.kind));
+    outputPorts=[makePort(next.packets[0].id,entry,next.kind)];
+   }else if(operation==="RELEASE"){
+    inputPorts=before.packets.map(p=>makePort(p.id,null,before.kind,true));
+    outputPorts=next.packets.map(p=>makePort(p.id,entry,next.kind,true));
+   }else{
+    inputPorts=wires.map(w=>makePort(w.packet,w.entry,before.kind));
+    outputPorts=wires.map(w=>makePort(w.packet,w.exit,next.kind));
+   }
+   const links=i?inputPorts.map((port,j)=>{
+    const previous=stages[i-1].outputPorts, prior=previous.findIndex(p=>p.packet===port.packet&&p.kind===port.kind);
+    if(prior<0)throw Error("No matching previous typed output port");
+    return {fromStage:i-1,fromPort:prior,toStage:i,toPort:j,mode:"typed-state-transfer",packet:port.packet,kind:port.kind};
+   }):[];
+   stages.push({index:i,token,glyph,operation,before,after:clone(next),event,adapter,inputPorts,outputPorts,wires,geometry:g,conservedUnits:total,predecessor:i?i-1:null,links});
+   current=next;
+  }catch(e){error=reject(i,token,e.message)}
+ }
+ return {schema,program,ok:!error,error,seed:state,stages,final:clone(current),unitsPerWhole:total,scope:"Constructed symbolic state machine; routes use undirected stroke connectivity, not physical light simulation. Adjacent stages use typed virtual links, not geometric contact. HOLD/RELEASE are authored boundary policies."};
+};
+const circuitTests=function circuitTests(recipes,engine,circuit){
+ const checks=[];const run=p=>circuit(p,recipes,engine);
+ const test=(name,f)=>{try{if(!f())throw Error("assertion failed");checks.push({name,pass:true})}catch(e){checks.push({name,pass:false,error:e.message})}};
+ for(const c of ".ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")test("route "+c,()=>{const r=run(c);return r.ok&&r.final.packets.length===1&&r.final.packets[0].units===r.unitsPerWhole});
+ test("split conservation",()=>{const r=run("Y:SPLIT");return r.ok&&r.final.packets.length===2&&r.final.packets.every(p=>p.units===r.unitsPerWhole/2)});
+ test("gather preserves parents",()=>{const r=run("Y:SPLIT H Y:MERGE");return r.ok&&r.final.packets.length===1&&r.final.packets[0].parents.length===2});
+ test("hold blocks propagation",()=>{const r=run("O:HOLD L");return !r.ok&&r.stages.length===1&&r.final.kind==="held"});
+ test("release is explicit",()=>{const r=run("O:HOLD O:RELEASE L");return r.ok&&r.final.kind==="free"&&!!r.stages[1].adapter});
+ test("unheld release refused",()=>!run("O:RELEASE").ok);
+ test("merge of one refused",()=>!run("Y:MERGE").ok);
+ test("split of bundle refused",()=>!run("Y:SPLIT Y:SPLIT").ok);
+ test("wrong glyph refused",()=>!run("L:SPLIT").ok);
+ test("invalid port refused",()=>!run("H@999>1").ok);
+ test("typed links carry packet ids",()=>{const r=run("Y:SPLIT H");return r.ok&&r.stages[1].links.length===2&&r.stages[1].links.every(l=>l.packet===r.stages[0].outputPorts[l.fromPort].packet)});
+ test("phase is carried",()=>{const r=run("S:ADVANCE L S:ADVANCE");return r.ok&&r.final.packets[0].turns===2&&r.final.packets[0].axial===160});
+ test("reverse helix phase",()=>{const r=run("S@1>0");return r.ok&&r.final.packets[0].turns===-1&&r.final.packets[0].axial===-80});
+ test("invalid token preserves completed prefix",()=>{const r=run("L $ Y");return !r.ok&&r.stages.length===1&&r.error.index===1&&JSON.stringify(r.final)===JSON.stringify(r.stages[0].after)});
+ test("every edge route is contiguous",()=>{const r=run("L Y:SPLIT H Y:MERGE O:HOLD O:RELEASE S:ADVANCE U");return r.ok&&r.stages.every(s=>s.wires.every(w=>w.steps.reduce((a,e)=>a===e.from?e.to:-100,w.entry)===w.exit))});
+ test("same input gives deterministic receipt",()=>{const p="L Y:SPLIT H Y:MERGE O:HOLD O:RELEASE S:ADVANCE U";return JSON.stringify(run(p))===JSON.stringify(run(p))});
+ test("invalid operation refused",()=>!run("O:MAGIC").ok);
+ test("empty refused",()=>!run("").ok);
+ test("compact word is equivalent to spaced letters",()=>{const a=run("LIGHT"),b=run("L I G H T");return a.ok&&JSON.stringify(a.stages)===JSON.stringify(b.stages)});
+ test("split ports correspond to actual state identities",()=>{const s=run("Y:SPLIT").stages[0];return s.inputPorts.length===1&&s.inputPorts[0].packet==="seed"&&s.outputPorts.every(p=>s.after.packets.some(q=>q.id===p.packet))});
+ test("merge ports correspond to actual state identities",()=>{const s=run("Y:SPLIT Y:MERGE").stages[1];return s.inputPorts.length===2&&s.outputPorts.length===1&&s.outputPorts[0].packet===s.after.packets[0].id});
+ test("every typed link is consistent with both ports",()=>{const r=run("L Y:SPLIT H Y:MERGE O:HOLD O:RELEASE S:ADVANCE U");return r.ok&&r.stages.every(s=>s.links.every(l=>{const a=r.stages[l.fromStage].outputPorts[l.fromPort],b=s.inputPorts[l.toPort];return a.packet===b.packet&&b.packet===l.packet&&a.kind===b.kind&&b.kind===l.kind}))});
+ test("release adapter changes kind without changing identity",()=>{const s=run("O:HOLD O:RELEASE").stages[1];return s.inputPorts[0].virtual&&s.inputPorts[0].kind==="held"&&s.outputPorts[0].kind==="free"&&s.inputPorts[0].packet===s.outputPorts[0].packet});
+ return {passed:checks.filter(c=>c.pass).length,total:checks.length,checks};
+};
+let cr=null,ci=0;
+function cshow(i){if(!cr)return;ci=Math.max(0,Math.min(cr.stages.length,i));const s=ci?cr.stages[ci-1]:null;const state=s?s.after:cr.seed;$("cview").replaceChildren();if(s){draw($("cview"),s.geometry,s.geometry.events.length);for(const w of s.wires)for(const step of w.steps){const edge=s.geometry.edges[step.edge];$("cview").append(el("path",{d:edge.path,stroke:"#70dfc2","stroke-width":4,fill:"none","stroke-linecap":"round","opacity":.8}))}for(const n of s.geometry.nodes){const mark=el("text",{x:n.x+3,y:n.y-3,fill:"#f0f5fa","font-size":5});mark.textContent=n.id;$("cview").append(mark)}}$("cstep").textContent=ci+" / "+cr.stages.length;$("cevent").textContent=s?s.token+" — "+s.event:"Seed — one free whole.";$("cstate").textContent=state.kind.toUpperCase()+" · "+state.packets.map(p=>p.id+": "+(100*p.units/cr.unitsPerWhole)+"%, phase "+p.turns+", axial "+p.axial).join(" | ");$("cports").textContent=s?s.wires.map(w=>w.packet+": "+w.entry+" → "+w.exit+" via "+w.steps.map(e=>e.edge).join(",")).join(" | ")+(s.adapter?" · "+s.adapter:""):"";$("cprev").disabled=ci===0;$("cnext").disabled=ci===cr.stages.length;[...$("cstages").children].forEach((b,j)=>b.classList.toggle("active",j===ci))}
+function crun(){cr=circuit($("cprogram").value,recipes,engine);$("cstatus").textContent=cr.ok?"Completed: "+cr.stages.length+" stages. Shares conserved.":"REFUSED at command "+(cr.error.index+1)+" ("+cr.error.token+"): "+cr.error.reason;$("cstatus").classList.toggle("error",!cr.ok);$("cstages").replaceChildren();["Seed",...cr.stages.map(s=>s.token)].forEach((label,i)=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>cshow(i);$("cstages").append(b)});cshow(cr.stages.length)}
+$("crun").onclick=crun;$("cgood").onclick=()=>{$("cprogram").value="L Y:SPLIT H Y:MERGE O:HOLD O:RELEASE S:ADVANCE U";crun()};$("cbad").onclick=()=>{$("cprogram").value="O:HOLD L";crun()};$("cexport").onclick=()=>save("story-circuit-receipt.json",cr);$("cprev").onclick=()=>cshow(ci-1);$("cnext").onclick=()=>cshow(ci+1);function ctest(){const r=circuitTests(recipes,engine,circuit);$("ctests").textContent=r.passed+" / "+r.total+" circuit tests passed"+(r.passed===r.total?"":": "+r.checks.filter(c=>!c.pass).map(c=>c.name).join(", "))}$("ctest").onclick=ctest;crun();ctest();
+
+
+const learn=function learn(config,recipes,engine,circuit){
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ const out={schema:"story-alphabet/learning/0.3",policy:"phase-repair/v1",config:clone(config),ok:false,status:"pending",split:null,branches:[],diagnosis:null,plan:[],repairs:[],reunion:null,final:null,knowledge:[],scope:"Symbolic units and authored S phase rule. Not physical light, quantum error correction, or autonomous learning."};
+ const fail=(status,reason)=>{out.status=status;out.reason=reason;return out};
+ if(!config||typeof config.left!=="string"||typeof config.right!=="string")return fail("invalid","Two branch programs are required.");
+ const target=config.target;
+ if(target!==null&&(!target||!Number.isSafeInteger(target.turns)||!Number.isSafeInteger(target.axial)||Math.abs(target.turns)>80||Math.abs(target.axial)>6400))return fail("invalid","Target must be null or bounded integer turns and axial displacement.");
+ if(!Number.isInteger(config.budget)||config.budget<0||config.budget>40||typeof config.reverse!=="boolean")return fail("invalid","Repair budget must be 0–40; reverse must be explicit.");
+ // No nested split/merge in the two-branch specimen; ordinary routes and containment remain legal.
+ const allowed=p=>p.length<=4000&&!/:(?:SPLIT|MERGE)\b/i.test(p);
+ if(!allowed(config.left)||!allowed(config.right))return fail("invalid","Nested branching is not admitted in this version.");
+ const split=circuit("Y:SPLIT",recipes,engine);out.split=split;
+ if(!split.ok)return fail("invalid","Split engine refused.");
+ for(const [i,program] of [config.left,config.right].entries()){
+  const seed={kind:"free",packets:[split.final.packets[i]]};
+  const run=circuit(program.trim()||".",recipes,engine,seed);
+  out.branches.push({name:i?"right":"left",run});
+ }
+ if(out.branches.some(b=>!b.run.ok))return fail("branch-refused","A branch refused its own program; no repair was attempted.");
+ const states=out.branches.map(b=>b.run.final),packets=states.map(s=>s.packets[0]);out.final=clone(states);
+ if(states.some(s=>s.kind!=="free"||s.packets.length!==1))return fail("boundary-refused","Both branches must be free single packets; release requires an explicit branch instruction.");
+ const same=(a,b)=>a.turns===b.turns&&a.axial===b.axial;
+ const coords=p=>({turns:p.turns,axial:p.axial});
+ const mismatch=!same(packets[0],packets[1]);
+ out.diagnosis={mismatch,observed:packets.map(coords),delta:{turns:packets[0].turns-packets[1].turns,axial:packets[0].axial-packets[1].axial},target:clone(target),targetSource:target===null?"none":"explicit caller contract"};
+ if(target===null&&mismatch)return fail("ambiguous","Mismatch detected; neither branch is authorized as the correct reference.");
+ const expected=target===null?coords(packets[0]):target;
+ // Derive the actual phase increment from the existing S route instead of hard-coding it.
+ const plus=circuit("S:ADVANCE",recipes,engine),minus=circuit("S@1>0",recipes,engine);
+ if(!plus.ok||!minus.ok)return fail("invalid","Phase operator unavailable.");
+ const d=coords(plus.final.packets[0]),m=coords(minus.final.packets[0]);
+ if(d.turns!==1||d.axial===0||m.turns!==-d.turns||m.axial!==-d.axial)return fail("invalid","Unexpected phase operator signature; policy must be revised.");
+ let cost=0;
+ for(let i=0;i<2;i++){
+  const p=packets[i],delta={turns:expected.turns-p.turns,axial:expected.axial-p.axial};
+  if(delta.axial!==delta.turns*d.axial)return fail("unreachable","Target residual is outside the available S phase lattice.");
+  if(delta.turns<0&&!config.reverse)return fail("reverse-forbidden","A reverse traversal is required but was not authorized.");
+  const n=Math.abs(delta.turns);cost+=n;
+  out.plan.push({branch:out.branches[i].name,before:coords(p),delta,commands:Array(n).fill(delta.turns<0?"S@1>0":"S:ADVANCE"),cost:n});
+ }
+ if(cost>config.budget)return fail("budget-refused","Minimum repair cost "+cost+" exceeds budget "+config.budget+". No corrections applied.");
+ // All preconditions checked before applying; repair in temporary states and commit only after verification.
+ const repaired=[],receipts=[];
+ for(let i=0;i<2;i++){
+  const plan=out.plan[i],initial=states[i];
+  const run=plan.commands.length?circuit(plan.commands.join(" "),recipes,engine,initial):null;
+  const after=run?run.final:initial;
+  if((run&&!run.ok)||!same(after.packets[0],expected)||after.kind!=="free"||after.packets[0].units!==packets[i].units||after.packets[0].id!==packets[i].id)return fail("verification-refused","Repair failed replay verification.");
+  repaired.push(after);if(run)receipts.push({branch:plan.branch,priorRun:out.branches[i].run.program,run,verified:true});
+ }
+ const join=circuit("Y:MERGE",recipes,engine,{kind:"free",packets:repaired.flatMap(s=>s.packets)});
+ if(!join.ok||join.final.packets.length!==1||!same(join.final.packets[0],expected)||join.final.packets[0].units!==split.unitsPerWhole)return fail("verification-refused","Reunion failed verification.");
+ out.repairs=receipts;out.reunion=join;out.final=join.final;out.ok=true;out.status=cost?"corrected":"consistent";out.reason=cost?"Authorized corrective traversals verified; original journeys retained.":"Compatible journeys reunited without correction.";
+ out.knowledge=out.plan.filter(p=>p.cost).map(p=>({schema:"story-alphabet/repair-pattern/0.3",policy:out.policy,operatorSignature:d,residual:p.delta,commands:p.commands,cost:p.cost,requires:{explicitTarget:true,freeSinglePacket:true,reverse:p.delta.turns<0},status:"verified-in-this-run; revalidate before reuse"}));
+ return out;
+};
+const learningTests=function learningTests(recipes,engine,circuit,learn){
+ const checks=[],run=(left,right,target=null,budget=4,reverse=false)=>learn({left,right,target,budget,reverse},recipes,engine,circuit);
+ const t1={turns:1,axial:80},t0={turns:0,axial:0};
+ const check=(name,fn)=>{try{if(!fn())throw Error("assertion failed");checks.push({name,pass:true})}catch(e){checks.push({name,pass:false,error:e.message})}};
+ check("independent paths differ",()=>{const r=run("S","L");return r.diagnosis.mismatch&&r.branches[0].run.final.packets[0].turns===1&&r.branches[1].run.final.packets[0].turns===0});
+ check("no target no guess",()=>{const r=run("S","L");return r.status==="ambiguous"&&!r.repairs.length&&!r.reunion});
+ check("explicit target forward correction",()=>{const r=run("S","L",t1);return r.ok&&r.status==="corrected"&&r.repairs[0].branch==="right"&&r.repairs[0].run.program==="S:ADVANCE"});
+ check("reverse denied by default",()=>run("S","L",t0).status==="reverse-forbidden");
+ check("reverse explicitly allowed",()=>{const r=run("S","L",t0,4,true);return r.ok&&r.repairs[0].run.program==="S@1>0"&&r.final.packets[0].axial===0});
+ check("budget refused without partial mutation",()=>{const r=run("S","L",t1,0);return r.status==="budget-refused"&&!r.repairs.length&&!r.reunion&&r.final[1].packets[0].turns===0});
+ check("target outside phase lattice",()=>run("S","L",{turns:1,axial:81}).status==="unreachable");
+ check("equal phases no target reunite",()=>{const r=run("S","S");return r.ok&&r.status==="consistent"&&r.repairs.length===0});
+ check("equal phases not equal to target still repaired",()=>{const r=run("L","U",t1,2);return r.ok&&r.repairs.length===2});
+ check("equal wrong phases budget refuses atomically",()=>{const r=run("L","U",t1,1);return !r.ok&&r.repairs.length===0});
+ check("held branch refused",()=>run("O:HOLD","L",t0).status==="boundary-refused");
+ check("explicit release in branch accepted",()=>run("O:HOLD O:RELEASE","L",t0).ok);
+ check("bad branch not corrected",()=>{const r=run("L $","S",t1);return r.status==="branch-refused"&&!r.repairs.length});
+ check("no nested split",()=>run("Y:SPLIT","L",t1).status==="invalid");
+ check("actual half units travel through each branch",()=>{const r=run("S","L",t1);return r.branches.every(b=>b.run.stages.every(s=>s.conservedUnits===2**39))&&r.repairs[0].run.unitsPerWhole===2**39});
+ check("conservation through merge",()=>{const r=run("S","L",t1);return r.ok&&r.final.packets[0].units===2**40&&r.final.packets[0].parents.join(",")==="0.0,0.1"});
+ check("original trace stays unchanged",()=>{const r=run("S","L",t1);return r.branches[1].run.final.packets[0].turns===0&&r.repairs[0].run.seed.packets[0].turns===0&&r.repairs[0].run.final.packets[0].turns===1});
+ check("repair receipt retains applicability",()=>{const r=run("S","L",t1);return r.knowledge.length===1&&r.knowledge[0].requires.explicitTarget&&r.knowledge[0].residual.axial===80});
+ check("multi-step minimal repair",()=>{const r=run("SSS","L",{turns:3,axial:240},3);return r.ok&&r.plan[1].cost===3&&r.repairs[0].run.stages.length===3});
+ check("no spurious repair on path shape difference",()=>{const r=run("L","U");return r.ok&&r.status==="consistent"&&r.knowledge.length===0});
+ check("deterministic replay",()=>JSON.stringify(run("S","L",t1))===JSON.stringify(run("S","L",t1)));
+ check("bad target rejected",()=>run("S","L",{turns:0.5,axial:40}).status==="invalid");
+ check("invalid budget rejected",()=>run("S","L",t1,41).status==="invalid");
+ return {passed:checks.filter(x=>x.pass).length,total:checks.length,checks};
+};
+let lr=null;
+function ldisplay(r){$("lstatus").textContent=r.status.toUpperCase()+": "+r.reason;$("lstatus").classList.toggle("error",!r.ok);const svg=$("lview");svg.replaceChildren();function line(d,color){svg.append(el("path",{d,stroke:color,"stroke-width":2.5,fill:"none"}))}function txt(x,y,value){const n=el("text",{x,y,"text-anchor":"middle",fill:"#edf2f4","font-size":11});n.textContent=value;svg.append(n)}line("M160 12 V35 L75 65 V140 L160 175","#e4bf7c");line("M160 35 L245 65 V140 L160 175","#e4bf7c");txt(160,12,"Y · split");for(let i=0;i<2;i++){const x=i?245:75,b=r.branches[i],p=b?.run.final.packets[0],fix=r.repairs.find(q=>q.branch===b?.name);if(p){txt(x,83,"50% · phase "+p.turns);txt(x,98,"axial "+p.axial);txt(x,120,fix?"Repair: "+fix.run.stages.length+" step(s)":"No applied repair");if(fix)line("M"+(x-34)+" 125 H"+(x+34),"#70dfc2")}}svg.append(el("circle",{cx:160,cy:175,r:9,fill:r.ok?"#70dfc2":"#ffadab"}));txt(160,200,r.ok?"Reunited · 100%":"Not reunited");const result=$("lresults");result.replaceChildren();function p(s){const n=document.createElement("p");n.textContent=s;result.append(n)}if(r.diagnosis)p("Observed coordinates: "+JSON.stringify(r.diagnosis.observed)+"; target: "+JSON.stringify(r.diagnosis.target));for(const step of r.plan)p(step.branch+": "+(step.commands.join(" → ")||"no correction")+" (cost "+step.cost+")");if(r.ok)p("Final packet: "+JSON.stringify(r.final.packets[0]));if(r.knowledge.length)p("Verified reusable repair patterns: "+r.knowledge.length);}
+function lrun(){lr=learn({left:$("lleft").value,right:$("lright").value,target:$("ltarget").checked?{turns:Number($("lturns").value),axial:Number($("laxial").value)}:null,budget:Number($("lbudget").value),reverse:$("lreverse").checked},recipes,engine,circuit);ldisplay(lr)}
+function lexample(target){$("lleft").value="L S:ADVANCE";$("lright").value="U H";$("ltarget").checked=target;$("lturns").value="1";$("laxial").value="80";$("lbudget").value="4";$("lreverse").checked=false;lrun()}
+$("lrun").onclick=lrun;$("lambiguous").onclick=()=>lexample(false);$("lrepair").onclick=()=>lexample(true);$("lexport").onclick=()=>save("story-learning-receipt.json",lr);function ltest(){const t=learningTests(recipes,engine,circuit,learn);$("ltests").textContent=t.passed+" / "+t.total+" learning tests passed"+(t.passed===t.total?"":": "+t.checks.filter(x=>!x.pass).map(x=>x.name).join(", "))}$("ltest").onclick=ltest;lrun();ltest();
+
+
+const witness=function witness(config,recipes,engine,circuit){
+ const copy=x=>JSON.parse(JSON.stringify(x)),r={schema:"story-alphabet/witness/0.4",policy:"repetition-3/single-fault/v1",config:copy(config),status:"pending",ok:false,branches:[],votes:[],diagnosis:null,repair:null,final:null,scope:"Three redundant symbolic observations of one intended phase coordinate; at most one faulty witness is a caller assumption, not an inferred fact. No supplied target. Common-mode errors are not detectable by repetition."};
+ const stop=(status,reason)=>{r.status=status;r.reason=reason;return r};
+ if(!config||!Array.isArray(config.paths)||config.paths.length!==3||config.paths.some(p=>typeof p!=="string"||p.length>4000||/:(?:SPLIT|MERGE)\b/i.test(p))||typeof config.singleFault!=="boolean"||typeof config.reverse!=="boolean"||!Number.isInteger(config.budget)||config.budget<0||config.budget>40)return stop("invalid","Provide three bounded non-nested paths, a fault-model decision and a repair budget.");
+ const coords=p=>({turns:p.turns,axial:p.axial}),same=(a,b)=>a.turns===b.turns&&a.axial===b.axial;
+ // Redundant observations are copies of a logical coordinate, not divisions of a physical quantity.
+ for(let i=0;i<3;i++){
+  const run=circuit(config.paths[i].trim()||".",recipes,engine,{kind:"free",packets:[{id:"w"+i,units:2**40,turns:0,axial:0,parents:["logical-seed"]}]});
+  const valid=run.ok&&run.final.kind==="free"&&run.final.packets.length===1;
+  r.branches.push({id:"w"+i,valid,run,observed:valid?coords(run.final.packets[0]):null});
+ }
+ const valid=r.branches.filter(b=>b.valid);
+ for(const b of valid){let v=r.votes.find(v=>same(v.value,b.observed));if(!v){v={value:b.observed,witnesses:[]};r.votes.push(v)}v.witnesses.push(b.id)}
+ const majority=r.votes.find(v=>v.witnesses.length>=2);
+ r.diagnosis={agreement:majority?majority.witnesses.length:0,majority:majority?copy(majority.value):null,support:majority?majority.witnesses.slice():[],outliers:majority?r.branches.filter(b=>!majority.witnesses.includes(b.id)).map(b=>b.id):[],erasures:r.branches.filter(b=>!b.valid).map(b=>b.id),guarantee:config.singleFault?"conditional on at most one faulty witness and shared intended coordinate":"not authorized"};
+ if(!config.singleFault)return stop("untrusted","Agreement is observable, but no fault bound was authorized. No logical value admitted.");
+ if(!majority)return stop("ambiguous","No two witnesses agree. The single-fault model cannot justify a unique value.");
+ const target=majority.value;
+ if(majority.witnesses.length===3){r.final={value:copy(target),support:majority.witnesses.slice(),logicalUnits:2**40};r.ok=true;return stop("consistent","All three witnesses agree under the declared model; no correction required.")}
+ const bad=r.branches.find(b=>!majority.witnesses.includes(b.id));
+ if(!bad.valid){
+  r.final={value:copy(target),support:majority.witnesses.slice(),logicalUnits:2**40};
+  r.ok=true;return stop("decoded-erasure","Two matching witnesses recover the logical value. The failed path remains erased; no fabricated traversal.");
+ }
+ // Derive corrections from the actual executable S generator.
+ const forward=circuit("S:ADVANCE",recipes,engine),back=circuit("S@1>0",recipes,engine);
+ if(!forward.ok||!back.ok)return stop("operator-refused","S correction operator unavailable.");
+ const d=coords(forward.final.packets[0]),m=coords(back.final.packets[0]);
+ if(d.turns!==1||d.axial===0||m.turns!==-1||m.axial!==-d.axial)return stop("operator-refused","Operator signature differs from the admitted policy.");
+ const delta={turns:target.turns-bad.observed.turns,axial:target.axial-bad.observed.axial};
+ const cost=Math.abs(delta.turns);
+ r.plan={witness:bad.id,residual:delta,cost,commands:Array(cost).fill(delta.turns<0?"S@1>0":"S:ADVANCE")};
+ if(delta.axial!==delta.turns*d.axial)return stop("unreachable","Outlier is not repairable with the admitted phase generator.");
+ if(delta.turns<0&&!config.reverse)return stop("reverse-forbidden","The outlier requires a reverse traversal; no correction applied.");
+ if(cost>config.budget)return stop("budget-refused","Repair exceeds authorized operation budget.");
+ const run=circuit(r.plan.commands.join(" "),recipes,engine,bad.run.final);
+ if(!run.ok||run.final.kind!=="free"||run.final.packets.length!==1||!same(run.final.packets[0],target)||run.final.packets[0].id!==bad.id||run.final.packets[0].units!==2**40)return stop("verification-refused","Proposed repair did not verify.");
+ r.repair={witness:bad.id,run,verified:true,original:copy(bad.observed),operatorSignature:d,conditions:{singleFault:true,reverse:delta.turns<0,budget:cost}};
+ r.final={value:copy(target),support:majority.witnesses.slice(),logicalUnits:2**40,repairedWitness:bad.id};r.ok=true;
+ return stop("corrected","Two agreeing witnesses locate one outlier under the single-fault model; appended repair verified.");
+};
+const witnessTests=function witnessTests(recipes,engine,circuit,witness){
+ const checks=[],run=(paths,singleFault=true,budget=4,reverse=false)=>witness({paths,singleFault,budget,reverse},recipes,engine,circuit);
+ const check=(name,fn)=>{try{if(!fn())throw Error("assertion failed");checks.push({name,pass:true})}catch(e){checks.push({name,pass:false,error:e.message})}};
+ check("three matching paths",()=>run(["LS","US","HS"]).status==="consistent");
+ check("no supplied target",()=>{const r=run(["LS","US","H"]);return r.ok&&r.final.value.turns===1&&r.repair.witness==="w2"&&!Object.hasOwn(r.config,"target")});
+ check("refuse without fault contract",()=>run(["S","S","L"],false).status==="untrusted");
+ check("unanimity without fault contract not admitted",()=>run(["S","S","S"],false).status==="untrusted");
+ check("all distinct refuse",()=>run(["L","S","SS"]).status==="ambiguous");
+ check("two erasures refuse",()=>run(["S","$","O:HOLD"]).status==="ambiguous");
+ check("one erasure decodes without fabricating path",()=>{const r=run(["S","S","$"]);return r.status==="decoded-erasure"&&r.repair===null&&r.branches[2].valid===false});
+ check("held branch remains erased",()=>run(["S","S","O:HOLD"]).status==="decoded-erasure");
+ check("budget enforced",()=>{const r=run(["S","S","L"],true,0);return r.status==="budget-refused"&&!r.repair&&!r.final});
+ check("reverse requires authority",()=>run(["L","U","S"]).status==="reverse-forbidden");
+ check("authorized reverse correction",()=>{const r=run(["L","U","S"],true,4,true);return r.ok&&r.repair.run.program==="S@1>0"&&r.final.value.turns===0});
+ check("original trace unchanged",()=>{const r=run(["S","S","L"]);return r.branches[2].observed.turns===0&&r.repair.run.final.packets[0].turns===1});
+ check("logical quantity not tripled",()=>run(["S","S","L"]).final.logicalUnits===2**40);
+ check("no nested branch",()=>run(["S","S","Y:SPLIT"]).status==="invalid");
+ check("deterministic receipt",()=>JSON.stringify(run(["S","S","L"]))===JSON.stringify(run(["S","S","L"])));
+ // Exhaustive single-error challenge: decoder receives no target, only three observations.
+ const program=n=>n===0?"L":n>0?Array(n).fill("S:ADVANCE").join(" "):Array(-n).fill("S@1>0").join(" ");
+ let trials=0,correct=0;
+ for(let truth=-2;truth<=2;truth++)for(let bad=0;bad<3;bad++)for(let offset=-2;offset<=2;offset++){if(!offset)continue;const p=Array(3).fill(program(truth));p[bad]=program(truth+offset);const r=run(p,true,4,true);trials++;if(r.ok&&r.final.value.turns===truth&&r.final.value.axial===truth*80&&r.repair.witness==="w"+bad)correct++}
+ check("all "+trials+" bounded single-fault cases recover and locate",()=>correct===trials);
+ // Counterexample: if two wrong witnesses agree, the decoder cannot know that the contract is false.
+ const counter=run(["S","S","L"],true,4,true);
+ check("two-fault counterexample exposes limit",()=>counter.ok&&counter.final.value.turns===1); // hidden truth = 0
+ const unanimous=run(["S","S","S"]);
+ check("common-mode counterexample exposes limit",()=>unanimous.ok&&unanimous.final.value.turns===1); // hidden truth = 0
+ return {passed:checks.filter(c=>c.pass).length,total:checks.length,checks,exhaustive:{trials,correct},counterexamples:[{hiddenTruth:0,observations:[1,1,0],decoded:counter.final.value.turns,withinModel:false},{hiddenTruth:0,observations:[1,1,1],decoded:unanimous.final.value.turns,withinModel:false}]};
+};
+let wr=null;
+function wdisplay(r){$("wstatus").textContent=r.status.toUpperCase()+": "+r.reason;$("wstatus").classList.toggle("error",!r.ok);const svg=$("wview");svg.replaceChildren();function txt(x,y,value){const n=el("text",{x,y,"text-anchor":"middle",fill:"#edf2f4","font-size":11});n.textContent=value;svg.append(n)}for(let i=0;i<3;i++){const x=55+105*i,b=r.branches[i];svg.append(el("path",{d:"M160 22 L"+x+" 63 V145 L160 180",stroke:r.diagnosis?.outliers.includes(b?.id)?"#ffadab":"#e4bf7c","stroke-width":2.5,fill:"none"}));txt(x,84,"Witness "+String.fromCharCode(65+i));txt(x,103,b?.valid?"Phase "+b.observed.turns:"Erased");txt(x,120,b?.valid?"Axial "+b.observed.axial:"No reading");if(r.repair?.witness===b?.id)txt(x,140,"Repair verified")}svg.append(el("circle",{cx:160,cy:180,r:10,fill:r.ok?"#70dfc2":"#ffadab"}));txt(160,205,r.final?"Decoded phase "+r.final.value.turns:"No admitted value");const result=$("wresults");result.replaceChildren();function p(s){const n=document.createElement("p");n.textContent=s;result.append(n)}if(r.diagnosis)p("Votes: "+JSON.stringify(r.votes)+"; "+r.diagnosis.guarantee);if(r.plan)p("Repair plan: "+r.plan.commands.join(" → ")+"; cost "+r.plan.cost);if(r.repair)p("Original observation preserved: "+JSON.stringify(r.repair.original));if(r.final)p("Logical value: "+JSON.stringify(r.final.value));}
+function wrun(){wr=witness({paths:[$("wa").value,$("wb").value,$("wc").value],singleFault:$("wfault").checked,reverse:$("wreverse").checked,budget:Number($("wbudget").value)},recipes,engine,circuit);wdisplay(wr)}
+function wload(paths,context){["wa","wb","wc"].forEach((id,i)=>$(id).value=paths[i]);$("wfault").checked=true;$("wreverse").checked=false;$("wbudget").value="4";$("wcontext").textContent=context;wrun()}
+$("wrun").onclick=()=>{$("wcontext").textContent="Custom observation set: true value unknown.";wrun()};$("wexample").onclick=()=>wload(["LS","US","H"],"Two agree, one differs. No target is given to decoder.");$("wambiguous").onclick=()=>wload(["L","S","SS"],"No majority. Refusal is correct.");$("werasure").onclick=()=>wload(["S","S","$"],"One erased witness; decode from the other two without inventing a path.");$("wcounter").onclick=()=>wload(["S","S","L"],"Hostile test only: hidden true phase is 0. Two faulty witnesses report 1. The supplied fault contract is false; decoder is wrong.");$("wexport").onclick=()=>save("story-witness-receipt.json",wr);function wtest(){const t=witnessTests(recipes,engine,circuit,witness);$("wtests").textContent=t.passed+" / "+t.total+" witness checks; "+t.exhaustive.correct+" / "+t.exhaustive.trials+" single-fault cases recovered. Counterexamples retained."}$("wtest").onclick=wtest;wrun();wtest();
+
+
+const yLattice=function yLattice(){
+ const q=29,mod=n=>((n%q)+q)%q,valid=n=>Number.isInteger(n)&&n>=0&&n<q;
+ // A Y is a relation, not a particular value. Any two ports determine the third.
+ function junction(a,b,c){
+  const p=[a,b,c];if(p.some(n=>n!==null&&!valid(n)))throw Error("Use residues 0–28 or null.");
+  const missing=p.map((n,i)=>n===null?i:-1).filter(i=>i>=0);
+  if(missing.length>1)return {status:"underdetermined",ports:p};
+  if(!missing.length)return {status:mod(a+b-c)===0?"consistent":"conflict",ports:p};
+  const i=missing[0];p[i]=i===2?mod(a+b):i===0?mod(c-b):mod(c-a);
+  return {status:"derived",ports:p,derivedPort:i};
+ }
+ function encode(a,b){const c=junction(a,b,null).ports[2],d=junction(b,c,null).ports[2];return [a,b,c,d]}
+ const names=["a","b","c","d"],H=[[-1,-1,1,0],[0,-1,-1,1]];
+ function syndrome(v){if(!Array.isArray(v)||v.length!==4||!v.every(valid))throw Error("Four residues 0–28 required.");return H.map(row=>mod(row.reduce((s,h,i)=>s+h*v[i],0)))}
+ const lookup=new Map();
+ for(let i=0;i<4;i++)for(let e=1;e<q;e++){const s=H.map(row=>mod(row[i]*e)).join(",");if(lookup.has(s))throw Error("Ambiguous error location");lookup.set(s,{port:i,error:e})}
+ function decode(received,authorize=false){
+  const s=syndrome(received),r={schema:"story-alphabet/y-lattice/0.5",policy:"GF29-two-Y-single-error/v1",received:received.slice(),syndrome:s,authorized:authorize===true,status:"pending",result:null,repair:null,checks:[{junction:"Y1",ports:["a","b","c"],law:"a+b=c"},{junction:"Y2",ports:["b","c","d"],law:"b+c=d"}],scope:"Modular symbolic constraints; corrects at most one altered coordinate under an explicit fault contract. No claim about historical scripts or physical light."};
+  if(!authorize){r.status="untrusted";return r}
+  if(s.every(x=>x===0)){r.status="consistent";r.result=received.slice();return r}
+  const match=lookup.get(s.join(","));if(!match){r.status="unexplained";return r}
+  const v=received.slice();v[match.port]=mod(v[match.port]-match.error);
+  if(syndrome(v).some(Boolean))throw Error("Verification failed");
+  r.status="corrected";r.result=v;r.repair={...match,name:names[match.port],before:received[match.port],after:v[match.port],operation:"subtract error residue mod 29",verified:true,syndromeAfter:syndrome(v)};return r;
+ }
+ // The historical project example remains a separate original construction.
+ function abra(n){if(!Number.isInteger(n)||n<0||n>12)throw Error("0–12 pairs");const letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ";return "ABRA"+Array.from({length:n},(_,i)=>letters[2+2*i]+"A"+letters[3+2*i]+"ABRA").join("")}
+ // Y is the executable junction; the new trace preserves both operation and inputs.
+ function grow(a,b,n){if(!valid(a)||!valid(b)||!Number.isInteger(n)||n<0||n>80)throw Error("Two residues and 0–80 generations required.");let x=a,y=b;const events=[];for(let i=0;i<n;i++){const j=junction(x,y,null),z=j.ports[2];events.push({generation:i+1,operation:"Y",input:[x,y],output:z,ports:j.ports,predecessor:i?i-1:null});x=y;y=z}return {root:[a,b],events,sequence:[a,b,...events.map(e=>e.output)],last:[x,y]}}
+ function recoverErasure(v){if(!Array.isArray(v)||v.length!==4||v.some(x=>x!==null&&!valid(x)))throw Error("Four residues or null required.");const candidates=[];for(let a=0;a<q;a++)for(let b=0;b<q;b++){const c=encode(a,b);if(c.every((n,i)=>v[i]===null||v[i]===n))candidates.push(c)}return {status:candidates.length===1?"recovered":candidates.length?"ambiguous":"conflict",count:candidates.length,result:candidates.length===1?candidates[0]:null}}
+ function tests(){
+  let checks=[],check=(name,fn)=>{try{if(!fn())throw Error("assertion failed");checks.push({name,pass:true})}catch(e){checks.push({name,pass:false,error:e.message})}};
+  check("original ABRA sequence retained",()=>abra(4)==="ABRACADABRAEAFABRAGAHABRAIAJABRA");
+  check("Y can solve every one of its three ports",()=>{for(let a=0;a<q;a++)for(let b=0;b<q;b++){let c=mod(a+b);if(junction(null,b,c).ports[0]!==a||junction(a,null,c).ports[1]!==b||junction(a,b,null).ports[2]!==c)return false}return true});
+  check("Y refuses underdetermination",()=>junction(3,null,null).status==="underdetermined");
+  check("Y detects inconsistent ports",()=>junction(3,5,9).status==="conflict");
+  check("four distinct syndrome directions",()=>lookup.size===112);
+  check("no authority no correction",()=>decode([3,5,9,13],false).status==="untrusted");
+  check("correct sample",()=>{let r=decode([3,5,9,13],true);return r.status==="corrected"&&r.repair.name==="c"&&r.result.join(",")==="3,5,8,13"});
+  check("syndrome zero for all encoded words",()=>{for(let a=0;a<q;a++)for(let b=0;b<q;b++)if(syndrome(encode(a,b)).some(Boolean))return false;return true});
+  let trials=0,correct=0;for(let a=0;a<q;a++)for(let b=0;b<q;b++){const c=encode(a,b);for(let i=0;i<4;i++)for(let e=1;e<q;e++){const bad=c.slice();bad[i]=mod(bad[i]+e);const r=decode(bad,true);trials++;if(r.status==="corrected"&&r.repair.port===i&&r.result.every((x,j)=>x===c[j]))correct++}}
+  check("exhaustive single-error correction",()=>trials===94192&&correct===trials);
+  check("any two intact carriers reconstruct",()=>{const c=encode(3,5);for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const p=c.map((n,k)=>k===i||k===j?n:null);if(recoverErasure(p).result?.join(",")!==c.join(","))return false}return true});
+  check("one intact carrier insufficient",()=>recoverErasure([3,null,null,null]).count===29);
+  check("recursive Y trace",()=>grow(3,5,5).sequence.join(",")==="3,5,8,13,21,5,26");
+  let unexplained=null,wrong=null;const truth=encode(0,0);
+  for(let x=1;x<q&&(!unexplained||!wrong);x++)for(let y=1;y<q&&(!unexplained||!wrong);y++){let v=[x,y,0,0],r=decode(v,true);if(r.status==="unexplained"&&!unexplained)unexplained=v;if(r.status==="corrected"&&r.result.some(Boolean)&&!wrong)wrong={received:v,decoded:r.result,truth}}
+  check("two faults can be refused",()=>!!unexplained);
+  check("two faults can miscorrect",()=>!!wrong);
+  check("valid wrong word indistinguishable",()=>decode(encode(1,1),true).status==="consistent");
+  return {passed:checks.filter(c=>c.pass).length,total:checks.length,checks,exhaustive:{trials,correct},counterexamples:{unexplained,wrong,commonMode:{truth,received:encode(1,1)}}};
+ }
+ return {q,junction,encode,syndrome,decode,abra,grow,recoverErasure,tests};
+};
+const yl=yLattice();let yr=null,yg=null;
+function ynum(id,min=0,max=28){const s=$(id).value.trim(),v=Number(s);if(!s||!Number.isInteger(v)||v<min||v>max)throw Error("Enter an integer "+min+"–"+max+" in "+id);return v}
+function ydraw(r){const svg=$("yview");svg.replaceChildren();const points={a:[40,35],b:[160,35],c:[160,180],d:[280,180],Y1:[100,105],Y2:[220,105]};for(const [j,ports] of [["Y1",["a","b","c"]],["Y2",["b","c","d"]]])for(const p of ports){const [x,y]=points[j],[xx,yy]=points[p];svg.append(el("path",{d:"M"+x+" "+y+" L"+xx+" "+yy,stroke:"#e4bf7c","stroke-width":2,fill:"none"}))}for(const [i,n] of ["a","b","c","d"].entries()){const [x,y]=points[n],changed=r.repair?.port===i;svg.append(el("circle",{cx:x,cy:y,r:20,fill:changed?"#235b51":"#28343d",stroke:changed?"#70dfc2":"#e4bf7c"}));const t=el("text",{x,y:y+4,"font-size":11,"text-anchor":"middle",fill:"#edf2f4"});t.textContent=n+"="+(r.result||r.received)[i];svg.append(t)}for(const [i,n] of ["Y1","Y2"].entries()){const [x,y]=points[n];svg.append(el("circle",{cx:x,cy:y,r:20,fill:r.syndrome[i]?"#8f4b31":"#235b51",stroke:"#e4bf7c"}));const t=el("text",{x,y:y+4,"font-size":12,"text-anchor":"middle",fill:"#edf2f4"});t.textContent=n;svg.append(t)}}
+function yrun(){try{yr=yl.decode([0,1,2,3].map(i=>ynum("yr"+i)),$("yauth").checked);$("ystatus").textContent=yr.status.toUpperCase()+" · syndrome ("+yr.syndrome.join(", ")+")";$("ystatus").classList.toggle("error",!yr.result);$("yreceipt").textContent=yr.repair?"Verified correction: "+yr.repair.name+" "+yr.repair.before+" → "+yr.repair.after:yr.result?"Consistent codeword under declared model.":"No correction admitted.";ydraw(yr)}catch(e){yr=null;$("ystatus").textContent=e.message;$("yreceipt").textContent="";$("yview").replaceChildren()}}
+function yset(v){v.forEach((n,i)=>$("yr"+i).value=String(n))}
+function ygrow(){try{yg=yl.grow(ynum("ya"),ynum("yb"),ynum("yn",0,80));$("ysequence").textContent=yg.sequence.join(" → ")}catch(e){yg=null;$("ysequence").textContent=e.message}}
+$("yencode").onclick=()=>{try{yset(yl.encode(ynum("ya"),ynum("yb")));$("ycontext").textContent="Generated by the two Ys.";yrun();ygrow()}catch(e){$("ystatus").textContent=e.message}};$("ydecode").onclick=()=>{$("ycontext").textContent="Custom input: no hidden target supplied.";yrun()};$("yfault").onclick=()=>{try{const v=yl.encode(ynum("ya"),ynum("yb"));v[2]=(v[2]+1)%29;yset(v);$("ycontext").textContent="One altered coordinate; target not supplied to decoder.";yrun()}catch(e){$("ystatus").textContent=e.message}};$("yhostile").onclick=()=>{const c=yl.tests().counterexamples.wrong;yset(c.received);$("ycontext").textContent="Adversarial control: true word "+c.truth.join(", ")+"; two altered coordinates violate the contract. Decoder can be wrong.";yrun()};$("ygrow").onclick=ygrow;$("yexport").onclick=()=>save("story-y-lattice-receipt.json",{decode:yr,growth:yg,originalExample:yl.abra(4)});$("ytest").onclick=()=>{const t=yl.tests();$("ytests").textContent=t.passed+"/"+t.total+" checks; "+t.exhaustive.correct+"/"+t.exhaustive.trials+" single errors recovered and localized."};$("yabra").textContent=yl.abra(4);yrun();ygrow();
+
+</script></body></html>
